@@ -26,7 +26,8 @@ defineProps({
 }
 
 p {
-    font-weight: 400;
+    font-family: "Medium-font";
+    font-size: 16px;
     color: #DFF8EB;
     text-align: center;
 }

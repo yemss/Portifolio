@@ -8,12 +8,11 @@ defineProps({
 </script>
 
 <template>
-  <div class="block-element">
-    <div id="icon-container">
+    <button id="icon-container">
+      <!-- Add svg here for component-->
       <img id="icon-logo" :alt="iconName" :src="iconImage"></img>
       <p>{{ iconName }}</p>
-    </div>
-  </div>
+    </button>
 </template>
 
 <style scoped>
@@ -33,12 +32,13 @@ defineProps({
   border: solid 2px #DFF8EB;
   box-sizing: border-box;
   display: flex;
-  min-width: 200px;
+  min-width: 300px;
   flex-direction: row;
 }
 
 p {
-    font-weight: 500;
+    font-family: "Medium-font";
+    font-size: 16px;
     color: #DFF8EB;
     text-align: center;
     display: flex;

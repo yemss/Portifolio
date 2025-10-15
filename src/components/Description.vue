@@ -11,6 +11,8 @@ defineProps({
 </template>
 <style scoped>
 p {
+    font-family: "Medium-font";
+    font-size: 16px;
     color: #DFF8EB;
     padding: 0;
     padding-top: 0.7em;

@@ -4,6 +4,7 @@ import SkillIcon from './components/SkillIcon.vue'
 import Icon from './components/Icon.vue'
 import Keybinds from './components/Keybinds.vue'
 import Description from './components/Description.vue'
+import DescriptionHeader from './components/DescriptionHeader.vue'
 import JSLogo from '../src/assets/JavaScript-logo.png';
 import CSSLogo from '../src/assets/CSS-logo.svg';
 import HTMLLogo from '../src/assets/HTML-logo.png';
@@ -25,18 +26,15 @@ function selectSkill(skillName, skillImage, skillDescription) {
 
 </script>
 <template>
+<div id="column-container">
+  <div id="row-container">
   <div class="nav-container">
     <Icon iconName="Other Projects" :iconImage="JSLogo"></Icon>
     <Icon iconName="Support" :iconImage="CSSLogo"></Icon>
     <Icon iconName="Github" :iconImage="JavaLogo"></Icon>
     <Icon iconName="Contact Us" :iconImage="CSSLogo"></Icon>
   </div>
-  <div class="keybinds-container">
-    <Keybinds class="spacing" iconName="Select" :iconImage="JSLogo"></Keybinds>
-    <Keybinds class="spacing" iconName="Continue" :iconImage="HTMLLogo">
-    </Keybinds>
-    <Keybinds class="spacing" iconName="Back" :iconImage="CSSLogo"></Keybinds>
-  </div>
+
   <div class="main-container">
 
     <div class="skill-container">
@@ -63,7 +61,7 @@ function selectSkill(skillName, skillImage, skillDescription) {
     </div>
 
     <div class="description-container">
-      <SkillIcon :iconName="selectedSkill.iconName" :iconImage="selectedSkill.iconImage"></SkillIcon>
+      <DescriptionHeader :descriptionName="selectedSkill.iconName"></DescriptionHeader>
       <Description id="description"
         :iconDescription="selectedSkill.iconDescription">
     </Description>
@@ -71,19 +69,31 @@ function selectSkill(skillName, skillImage, skillDescription) {
     <div class="stats-container"></div>
 
   </div>
+</div>
+    <div class="keybinds-container">
+    <Keybinds class="spacing" iconName="Select" :iconImage="JSLogo"></Keybinds>
+    <Keybinds class="spacing" iconName="Continue" :iconImage="HTMLLogo">
+    </Keybinds>
+    <Keybinds class="spacing" iconName="Back" :iconImage="CSSLogo"></Keybinds>
+  </div>
+  </div>
 </template>
 
 <style scoped>
-
-
+#column-container {
+  display: flex;
+  flex-direction: column;
+}
+#row-container {
+  display: flex;
+  flex-direction: row;
+}
 .main-container {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  margin-right: 10vw;
-  margin-left: 10vw;
-  margin-top: 25vh;
-  margin-bottom: 25vh;
+  margin-right: 5vw;
+  margin-left: 3vw;
   justify-content: space-around;
   flex-wrap: nowrap;
   width: 80vw;
@@ -108,7 +118,7 @@ function selectSkill(skillName, skillImage, skillDescription) {
 }
 
 .description-container {
-  width: 280px;
+  width: 500px;
   height: 300px;
   border: 2px solid #DFF8EB;
   padding: 0.7em;
@@ -123,8 +133,8 @@ function selectSkill(skillName, skillImage, skillDescription) {
 }
 
 .stats-container {
-  width: 280px;
-  height: 300px;
+  width: 400px;
+  height: 500px;
   border: 2px solid #DFF8EB;
 
   /*position: relative;
@@ -136,33 +146,27 @@ function selectSkill(skillName, skillImage, skillDescription) {
   display: flex;
   flex-direction: column;
   border: solid 2px #DFF8EB;
-  height: 100vh;
   width: 70px;
   padding-top: 8em;
   padding-right: 1em;
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
+  height: 91vh;
+  box-sizing: border-box;
   flex-wrap: wrap;
   align-content: space-around;
   align-items: center;
 }
 
 .keybinds-container {
-  display: flex;
-  flex-direction: row;
-  border: solid 2px #DFF8EB;
-  height: 70px;
-  width: 100vw;
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  flex-wrap: wrap;
-  align-content: space-around;
-  align-items: center;
-  overflow: hidden;
+  display: flex
+;
+    flex-direction: row-reverse;
+    border: solid 2px #DFF8EB;
+    height: 9vh;
+    width: 100vw;
+    box-sizing: border-box;
+    align-content: space-around;
+    align-items: center;
+    overflow: hidden;
 }
 
 .spacing {
